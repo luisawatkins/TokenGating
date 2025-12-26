@@ -1,11 +1,8 @@
 # Token Gating dApp with Rootstock Attestations
 
-A tutorial project demonstrating how to build a token-gated dApp using the Rootstock Attestation Service (RAS). This application uses off-chain attestations to create efficient and private access control systems.
+A project demonstrating how to build a token-gated dApp using the Rootstock Attestation Service (RAS). This application uses off-chain attestations to create efficient and private access control systems.
 
-![VIP Access](https://img.shields.io/badge/Rootstock-Attestations-orange)
-![License](https://img.shields.io/badge/License-MIT-blue)
-
-## 🎯 Overview
+## Overview
 
 This dApp implements a "VIP Section" where access is granted only to users who hold a specific NFT. Instead of checking the user's wallet balance on-chain every time (which costs gas), the system issues a one-time, verifiable attestation that can be checked cheaply and privately.
 
@@ -16,7 +13,7 @@ This dApp implements a "VIP Section" where access is granted only to users who h
 - **Privacy Preserving**: Attestations are verified client-side
 - **Time-Limited Access**: Attestations expire after a configurable period
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
@@ -37,7 +34,7 @@ This dApp implements a "VIP Section" where access is granted only to users who h
         └───────────────────────┘                        │
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 TokenGating/
@@ -59,7 +56,7 @@ TokenGating/
 └── package.json
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -134,7 +131,7 @@ TokenGating/
 
 4. Open http://localhost:5173 in your browser
 
-## 📖 How It Works
+## How It Works
 
 ### 1. VIP NFT Contract
 
@@ -205,7 +202,7 @@ const recoveredAddress = ethers.verifyMessage(
 // Valid if recoveredAddress === trustedIssuer
 ```
 
-## 🧪 Testing
+## Testing
 
 Run the test suite:
 
@@ -219,7 +216,7 @@ Tests cover:
 - Attestation signature creation and verification
 - Access control logic
 
-## 🔧 API Endpoints
+## API Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -230,30 +227,11 @@ Tests cover:
 | `/api/verify-attestation` | POST | Verify attestation validity |
 | `/api/attestations/:address` | GET | Get all attestations for address |
 
-## 🔐 Security Considerations
+## Security Considerations
 
 - **Private Keys**: Never commit private keys. Use environment variables.
 - **Issuer Key**: The attestation server's private key should be kept secure.
 - **Signature Verification**: Always verify signatures client-side.
 - **Expiration**: Attestations have a configurable expiration time.
 - **Revocation**: Implement revocation for compromised attestations.
-
-## 📚 Resources
-
-- [Rootstock Documentation](https://dev.rootstock.io/)
-- [RIF Identity & Attestations](https://www.rifos.org/products/identity)
-- [Ethereum Attestation Service](https://attest.org/docs/)
-- [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-Built with ❤️ for the Rootstock ecosystem
 
